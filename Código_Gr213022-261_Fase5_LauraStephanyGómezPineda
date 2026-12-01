@@ -1,0 +1,48 @@
+# Nombre: Laura Stephany Gómez Pineda
+# Grupo: 213022_261
+# Programa: Ingeniería Multimedia
+# Código Fuente: autoría propia
+def calcular_precio_final (categoria_producto, precio_base, categoria_objetivo, umbral_precio):
+    """Calcula el precio final de un producto aplicando un 15% de descuento si pertenece a la categoría objetivo y supera el umbral de precio."""
+    porcentaje_descuento = 0.15
+    if (categoria_producto.lower()==categoria_objetivo.lower() and precio_base > umbral_precio):
+        descuento = precio_base * porcentaje_descuento
+        precio_final = precio_base - descuento
+    else: precio_final = precio_base
+    return precio_final
+def generar_reporte_menu(menu, categoria_objetivo, umbral_precio):
+    """Recorre la matriz del menú y muestra el nombre del producto, su precio base y el precio final calculado."""
+    print ("="*72)
+    print (f"REPORTE DE PROMOCIONES DEL RESTAURANTE")
+    print (f"Condición: Categoría '{categoria_objetivo}' con precio base mayor a ${umbral_precio:,.0f}")
+    print ("="*72)
+    print (f"{'PRODUCTO':<28}|{'PRECIO BASE':>14}|{'PRECIO FINAL':>14}|{'ESTADO'}")
+    print ("-"*72)
+    for producto in menu:
+        nombre=producto[0]
+        categoria=producto[1]
+        precio_base=producto[2]
+        precio_final=calcular_precio_final(categoria, precio_base, categoria_objetivo, umbral_precio)
+        estado = ("15% Dcto." if precio_final < precio_base else "Precio normal")
+        print (f"{nombre:<28}|${precio_base:>13,.0f}|${precio_final:>13,.0f}|{estado}")
+        print ("-"*72)
+def main():
+    # Matriz del menú: [Nombre del producto, Categoría, Precio base]
+    # Contiene 7 productos de diferentes categorías (mínimo requerido: 6)
+    menu_restaurante = [
+        ["Bandeja Paisa", "Platos fuertes", 38000],
+        ["Ajiaco", "Platos fuertes", 28000],
+        ["Trucha al Ajillo", "Platos fuertes", 35000],
+        ["Patacones con Hogao", "Entradas", 14000],
+        ["Empanadas Vallunas (x4)", "Entradas", 12000],
+        ["Jugo Natural en Leche", "Bebidas", 9500],
+        ["Postre de Natas", "Postres", 11000]
+    ]
+    # Parámetros de la promoción previamente definidos
+    categoria_promocion= "Platos fuertes"
+    umbral_precio= 30000
+
+    # Ejecución del reporte
+    generar_reporte_menu(menu_restaurante, categoria_promocion, umbral_precio)
+if __name__ == "__main__":
+    main()
